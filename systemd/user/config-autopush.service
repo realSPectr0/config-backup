@@ -1,0 +1,8 @@
+[Unit]
+Description=Commit and push ~/.config changes
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/bootstrap/local-bin/config-autopush

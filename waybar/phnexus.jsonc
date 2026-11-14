@@ -22,13 +22,14 @@
     "group/media"
   ],
   "modules-right": [
+    "battery",
     "group/monitor",
     "group/settings",
     "custom/notification",
     "custom/power"
   ],
   "clock": {
-    "format": " {:%I:%M %p} ",
+    "format": " {:%I:%M %p} ",
     "format-alt": " {:%A, %d %B %Y} ",
     "format-alt-click": "click-right",
     "on-click": "~/.local/bin/calweather",
@@ -61,7 +62,6 @@
     },
     "modules": [
       "custom/settings",
-      "battery",
       "power-profiles-daemon",
       "tray"
     ]
@@ -148,7 +148,8 @@
       ]
     },
     "tooltip-format": "Battery: {capacity}%\nPower: {power}W\n{timeTo}",
-    "tooltip": true
+    "tooltip": true,
+    "on-click": "~/.local/bin/batterypopup"
   },
   "power-profiles-daemon": {
     "format": "{icon}",
@@ -168,7 +169,8 @@
       "headphone": "󰋋",
       "default": ["󰕿", "󰖀", "󰕾"]
     },
-    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click": "~/.local/bin/volumepopup",
+    "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "on-click-right": "pavucontrol",
     "tooltip-format": "Volume: {volume}%"
   },
@@ -178,17 +180,17 @@
     "orientation": "horizontal"
   },
   "tray": {
-    "icon-size": 18,
-    "spacing": 10,
+    "icon-size": 15,
+    "spacing": 8,
     "show-passive-items": true
   },
   "custom/settings": {
-    "format": " ",
+    "format": "󰒓",
     "tooltip-format": "Click to show settings",
     "tooltip": true
   },
   "custom/monitor": {
-    "format": " ",
+    "format": "󰓅",
     "tooltip-format": "Click to show monitor stats",
     "tooltip": true
   },

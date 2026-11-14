@@ -41,7 +41,7 @@
                 },
                 "band3": {
                     "frequency": 63,
-                    "gain": 7.0,
+                    "gain": 4.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -71,7 +71,7 @@
                 },
                 "band6": {
                     "frequency": 125,
-                    "gain": 5.0,
+                    "gain": 2.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -101,7 +101,7 @@
                 },
                 "band9": {
                     "frequency": 250,
-                    "gain": 2.0,
+                    "gain": -1.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -131,7 +131,7 @@
                 },
                 "band12": {
                     "frequency": 500,
-                    "gain": 1.0,
+                    "gain": -2.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -161,7 +161,7 @@
                 },
                 "band15": {
                     "frequency": 1000,
-                    "gain": 0.0,
+                    "gain": -1.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -191,7 +191,7 @@
                 },
                 "band18": {
                     "frequency": 2000,
-                    "gain": 0.0,
+                    "gain": 2.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -221,7 +221,7 @@
                 },
                 "band21": {
                     "frequency": 4000,
-                    "gain": 0.0,
+                    "gain": 4.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -251,7 +251,7 @@
                 },
                 "band24": {
                     "frequency": 8000,
-                    "gain": 1.0,
+                    "gain": 5.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -281,7 +281,7 @@
                 },
                 "band27": {
                     "frequency": 16000,
-                    "gain": 2.0,
+                    "gain": 6.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -363,7 +363,7 @@
                 },
                 "band3": {
                     "frequency": 63,
-                    "gain": 7.0,
+                    "gain": 4.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -393,7 +393,7 @@
                 },
                 "band6": {
                     "frequency": 125,
-                    "gain": 5.0,
+                    "gain": 2.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -423,7 +423,7 @@
                 },
                 "band9": {
                     "frequency": 250,
-                    "gain": 2.0,
+                    "gain": -1.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -453,7 +453,7 @@
                 },
                 "band12": {
                     "frequency": 500,
-                    "gain": 1.0,
+                    "gain": -2.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -483,7 +483,7 @@
                 },
                 "band15": {
                     "frequency": 1000,
-                    "gain": 0.0,
+                    "gain": -1.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -513,7 +513,7 @@
                 },
                 "band18": {
                     "frequency": 2000,
-                    "gain": 0.0,
+                    "gain": 2.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -543,7 +543,7 @@
                 },
                 "band21": {
                     "frequency": 4000,
-                    "gain": 0.0,
+                    "gain": 4.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -573,7 +573,7 @@
                 },
                 "band24": {
                     "frequency": 8000,
-                    "gain": 1.0,
+                    "gain": 5.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,
@@ -603,7 +603,7 @@
                 },
                 "band27": {
                     "frequency": 16000,
-                    "gain": 2.0,
+                    "gain": 6.0,
                     "mode": "Bell",
                     "mute": false,
                     "q": 1.0,

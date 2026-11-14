@@ -9,32 +9,33 @@ if [ -x "$THEME_SYNC" ]; then
     python3 "$THEME_SYNC" >/dev/null 2>&1 || true
 fi
 
-LOCK="  Lock"
-SUSPEND="󰤄  Suspend"
-LOGOUT="󰍃  Logout"
-HIBERNATE="󰤾  Hibernate"
-REBOOT="󰜉  Reboot"
-SHUTDOWN="󰐥  Shutdown"
+SHUTDOWN="󰐥"
+REBOOT="󰜉"
+LOCK="󰌾"
+LOGOUT="󰍃"
+HIBERNATE="󰤾"
+SUSPEND="󰤄"
 
 choice="$(
-    printf '%s\n' "$LOCK" "$SUSPEND" "$LOGOUT" "$HIBERNATE" "$REBOOT" "$SHUTDOWN" \
-        | rofi -dmenu -i -no-custom -theme "$THEME" -p "Power" || true
+    printf '%s\n' "$SHUTDOWN" "$REBOOT" "$LOCK" "$LOGOUT" "$HIBERNATE" "$SUSPEND" \
+        | rofi -dmenu -i -no-custom -selected-row 2 -theme "$THEME" -p "Power" || true
 )"
 
 [ -z "${choice:-}" ] && exit 0
 
 confirm() {
-    local label="$1"
+    # Same pill: the chosen action's icon on top, then confirm / cancel.
+    local icon="$1"
     local answer
 
     answer="$(
-        printf '%s\n%s\n' "Cancel" "Confirm" \
-            | rofi -dmenu -i -no-custom -selected-row 1 -theme "$THEME" \
-                -theme-str 'window { width: 360px; } listview { columns: 2; lines: 1; }' \
-                -p "$label?" || true
+        printf '%s\n%s\n' "󰄬" "󰅖" \
+            | rofi -dmenu -i -no-custom -selected-row 0 -format i -theme "$THEME" \
+                -theme-str 'mainbox { children: [ "inputbar", "listview" ]; } listview { lines: 2; }' \
+                -p "$icon" || true
     )"
 
-    [ "$answer" = "Confirm" ]
+    [ "$answer" = "0" ]
 }
 
 lock_screen() {
@@ -52,18 +53,18 @@ case "$choice" in
         lock_screen
         ;;
     "$SUSPEND")
-        confirm "Suspend" && systemctl suspend
+        confirm "$SUSPEND" && systemctl suspend
         ;;
     "$LOGOUT")
-        confirm "Logout" && hyprctl dispatch exit
+        confirm "$LOGOUT" && hyprctl dispatch exit
         ;;
     "$HIBERNATE")
-        confirm "Hibernate" && systemctl hibernate
+        confirm "$HIBERNATE" && systemctl hibernate
         ;;
     "$REBOOT")
-        confirm "Reboot" && systemctl reboot
+        confirm "$REBOOT" && systemctl reboot
         ;;
     "$SHUTDOWN")
-        confirm "Shutdown" && systemctl poweroff
+        confirm "$SHUTDOWN" && systemctl poweroff
         ;;
 esac

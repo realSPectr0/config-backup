@@ -21,7 +21,7 @@ export XDG_RUNTIME_DIR
 
 mkdir -p "$(dirname "$CURRENT_FILE")" "$HOME/.cache/wal"
 
-mapfile -t WALLS < <(find "$WALLDIR" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | sort)
+mapfile -t WALLS < <(find "$WALLDIR" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.mp4' -o -iname '*.webm' -o -iname '*.mkv' -o -iname '*.mov' \) | sort)
 [ ${#WALLS[@]} -eq 0 ] && exit 1
 
 pick_wallpaper() {
@@ -41,6 +41,19 @@ WALLPAPER=$(pick_wallpaper "$1")
 [ ! -f "$WALLPAPER" ] && exit 1
 echo "$WALLPAPER" > "$CURRENT_FILE"
 
+# Video wallpapers: awww shows a still frame (also used for colour sync) and
+# mpvpaper plays the video on top. Images stop any running video.
+VIDEO_HELPER="$SCRIPT_DIR/wallpaper-video.sh"
+IMG="$WALLPAPER"
+IS_VIDEO=0
+if "$VIDEO_HELPER" is-video "$WALLPAPER"; then
+    IS_VIDEO=1
+    IMG="$("$VIDEO_HELPER" frame "$WALLPAPER")"
+    [ -f "$IMG" ] || { echo "Could not extract a frame from $WALLPAPER" >&2; exit 1; }
+else
+    "$VIDEO_HELPER" stop
+fi
+
 # awww
 if ! awww query >/dev/null 2>&1; then
     pkill -x awww-daemon >/dev/null 2>&1 || true
@@ -53,13 +66,15 @@ if ! awww query >/dev/null 2>&1; then
 fi
 resize_mode="crop"
 
-if ! awww img "$WALLPAPER" --resize "$resize_mode" --transition-type grow --transition-pos 0.5,0.9 --transition-duration 2 --transition-fps 60; then
+if ! awww img "$IMG" --resize "$resize_mode" --transition-type grow --transition-pos 0.5,0.9 --transition-duration 2 --transition-fps 60; then
     echo "Failed to apply wallpaper with awww" >&2
     exit 1
 fi
 
+[ "$IS_VIDEO" = 1 ] && setsid -f "$VIDEO_HELPER" start "$WALLPAPER" >/dev/null 2>&1
+
 # Generate colors (smart matugen - picks best preference per wallpaper)
-python3 "$SCRIPT_DIR/matugen-smart.py" "$WALLPAPER"
+python3 "$SCRIPT_DIR/matugen-smart.py" "$IMG"
 
 # Regenerate Pywal-compatible outputs from the same palette. This keeps Kitty,
 # legacy Rofi themes, shell colors, and other Pywal consumers in sync.
@@ -72,7 +87,7 @@ bash "$HOME/.config/caffyne-shell/scripts/reload-kitty.sh"
 # new palette on a style reload.
 pkill -USR2 -x waybar 2>/dev/null || true
 
-python3 "$SCRIPT_DIR/rofi-wallpaper-theme.py" "$WALLPAPER" >/dev/null 2>&1 || true
+python3 "$SCRIPT_DIR/rofi-wallpaper-theme.py" "$IMG" >/dev/null 2>&1 || true
 
 # Keep Cava on the same primary -> accent gradient as the Hyprland border.
 if python3 "$SCRIPT_DIR/cava-wallpaper-theme.py" >/dev/null 2>&1; then
@@ -80,11 +95,11 @@ if python3 "$SCRIPT_DIR/cava-wallpaper-theme.py" >/dev/null 2>&1; then
 fi
 
 # Generate Luminary quickshell bar colors
-python3 "$SCRIPT_DIR/qs-matugen-colors.py" "$WALLPAPER" &>/dev/null &
+python3 "$SCRIPT_DIR/qs-matugen-colors.py" "$IMG" &>/dev/null &
 
 # Keep Obsidian's Live Background and Matugen palette in sync.
 OBSIDIAN_SYNC="$HOME/obsidian-vault/.obsidian/desktop-wallpaper/sync.py"
-[ -x "$OBSIDIAN_SYNC" ] && "$OBSIDIAN_SYNC" "$WALLPAPER" "$WALLPAPER" image &>/dev/null &
+[ -x "$OBSIDIAN_SYNC" ] && "$OBSIDIAN_SYNC" "$IMG" "$IMG" image &>/dev/null &
 
 # Derive quickshell bar theme from updated wal colors
 python3 "$HOME/.config/quickshell/bar/derive-theme.py" &>/dev/null &
@@ -113,4 +128,7 @@ bash ~/tauon/sync-theme.sh 2>/dev/null
 # Sync swaync colors
 # PHNexus swaync style in use; regenerating would overwrite it
 # bash "$SCRIPT_DIR/swaync-colors.sh" 2>/dev/null
+# Recolour the Lucid shell (and its lock) from this wallpaper; Lucid-only.
+[ -x "$HOME/.config/lucid/recolour.sh" ] && "$HOME/.config/lucid/recolour.sh" "$IMG" &>/dev/null &
+
 echo "Wallpaper: $(basename "$WALLPAPER")"

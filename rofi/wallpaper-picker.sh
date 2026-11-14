@@ -25,13 +25,20 @@ make_thumb() {
   local src="$1" thumb
   thumb="$(thumb_for "$src")"
   if [ ! -f "$thumb" ] || [ "$src" -nt "$thumb" ]; then
+    case "${src,,}" in
+      *.mp4|*.webm|*.mkv|*.mov)
+        ffmpeg -v error -y -ss 1 -i "$src" -frames:v 1 \
+          -vf "scale=${THUMB_GEOM%x*}:${THUMB_GEOM#*x}:force_original_aspect_ratio=increase,crop=${THUMB_GEOM%x*}:${THUMB_GEOM#*x}" \
+          -q:v 3 "$thumb" 2>/dev/null
+        return ;;
+    esac
     magick "$src[0]" -resize "${THUMB_GEOM}^" -gravity center -extent "$THUMB_GEOM" \
       -quality 85 "$thumb" 2>/dev/null
   fi
 }
 
 list_walls() {
-  find "$1" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) | sort
+  find "$1" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.mp4' -o -iname '*.webm' -o -iname '*.mkv' -o -iname '*.mov' \) | sort
 }
 
 # ---- script mode: called by rofi ----
@@ -87,7 +94,7 @@ mkdir -p "$THUMBDIR"
 
 export -f make_thumb thumb_for
 export THUMBDIR THUMB_GEOM
-find "$WALLDIR" -mindepth 2 -maxdepth 2 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) -print0 \
+find "$WALLDIR" -mindepth 2 -maxdepth 2 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.mp4' -o -iname '*.webm' -o -iname '*.mkv' -o -iname '*.mov' \) -print0 \
   | xargs -0 -P "$(nproc)" -I{} bash -c 'make_thumb "$1"' _ {}
 
 modi=()

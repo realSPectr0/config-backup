@@ -1,0 +1,13 @@
+[Unit]
+Description=Watch wallpaper folders for changes
+
+[Path]
+PathChanged=/home/arch/Documents/.dw
+PathChanged=/home/arch/Documents/.dw/Anime
+PathChanged=/home/arch/Documents/.dw/Gacha
+PathChanged=/home/arch/Documents/.dw/Misc
+PathChanged=/home/arch/Documents/.dw/Scenery
+Unit=wallpapers-push.service
+
+[Install]
+WantedBy=default.target

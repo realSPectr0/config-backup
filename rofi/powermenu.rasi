@@ -1,19 +1,14 @@
 /**
- * Wallpaper-themed rofi power menu
+ * Wallpaper-themed rofi power menu — vertical icon pill on the right edge
  **/
 
 @import "/home/arch/.config/rofi/wallpaper-colors.rasi"
 
 * {
-    font:             "JetBrainsMono Nerd Font Propo Bold 12";
-    background:       @rofi-bg;
-    background-alt:   @rofi-bg-alt;
+    font:             "JetBrainsMono Nerd Font Propo 15";
     background-glass: @rofi-bg-glass;
-    background-alt-glass: @rofi-bg-alt-glass;
     foreground:       @rofi-fg;
-    selected-bg:      @rofi-selected-bg;
-    selected-strong:  @rofi-selected-strong;
-    selected-fg:      @rofi-accent;
+    accent:           @rofi-accent;
     border-col:       @rofi-border;
     muted:            @rofi-muted;
 }
@@ -24,9 +19,10 @@ configuration {
 
 window {
     transparency:     "real";
-    location:         center;
-    anchor:           center;
-    width:            740px;
+    location:         east;
+    anchor:           east;
+    x-offset:         -18px;
+    width:            68px;
     border-radius:    18px;
     border:           0px;
     background-color: @background-glass;
@@ -36,47 +32,22 @@ window {
 mainbox {
     spacing:          10px;
     background-color: transparent;
-    orientation:      horizontal;
-    children:         [ "imagebox", "actionbox" ];
-}
-
-imagebox {
-    enabled:          true;
-    expand:           false;
-    width:            230px;
-    border-radius:    14px;
-    background-color: @background-alt-glass;
-    background-image: @rofi-wallpaper-image;
     orientation:      vertical;
-    children:         [ "dummy" ];
-}
-
-dummy {
-    background-color: transparent;
-}
-
-actionbox {
-    spacing:          8px;
-    padding:          0px;
-    background-color: transparent;
-    orientation:      vertical;
-    children:         [ "inputbar", "listview" ];
+    children:         [ "listview" ];
 }
 
 inputbar {
     enabled:          true;
-    padding:          12px 14px;
-    border-radius:    10px;
-    background-color: @background-alt-glass;
-    text-color:       @foreground;
+    padding:          6px 0px 2px 0px;
+    background-color: transparent;
     children:         [ "prompt" ];
 }
 
 prompt {
-    enabled:          true;
     background-color: transparent;
-    text-color:       @selected-fg;
+    text-color:       @accent;
     horizontal-align: 0.5;
+    expand:           true;
 }
 
 entry {
@@ -85,44 +56,42 @@ entry {
 
 listview {
     enabled:          true;
-    columns:          3;
-    lines:            2;
+    columns:          1;
+    lines:            6;
     fixed-columns:    true;
     fixed-height:     true;
     cycle:            true;
     dynamic:          true;
     scrollbar:        false;
     spacing:          8px;
+    padding:          4px 0px;
     background-color: transparent;
 }
 
 element {
     enabled:          true;
-    padding:          16px 10px;
-    border-radius:    10px;
+    padding:          12px 0px;
+    border-radius:    12px;
     background-color: transparent;
     cursor:           pointer;
     text-color:       @foreground;
 }
 
-element normal.normal {
-    background-color: transparent;
-    text-color:       @foreground;
-}
-
+element normal.normal,
 element alternate.normal {
     background-color: transparent;
-    text-color:       @foreground;
+    text-color:       @muted;
 }
 
 element selected.normal {
-    background-color: @selected-strong;
-    text-color:       @selected-fg;
+    background-color: @accent;
+    text-color:       @rofi-bg;
 }
 
 element-text {
     background-color: transparent;
     text-color:       inherit;
+    cursor:           inherit;
     vertical-align:   0.5;
     horizontal-align: 0.5;
 }

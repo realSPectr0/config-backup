@@ -542,7 +542,7 @@ configure_user_session() {
     log "Enabling user services"
     # A running user manager exists on a normal login; fall back to plain
     # symlinks when there isn't one (e.g. installing over SSH or in a chroot).
-    local svc units=(memguard.service mpd.service startpage-media.service startpage-stats.service)
+    local svc units=(reaper.service mpd.service startpage-media.service startpage-stats.service)
     if systemctl --user daemon-reload 2>/dev/null; then
         for svc in "${units[@]}"; do
             systemctl --user enable "$svc" >/dev/null 2>&1 || warn "could not enable $svc"

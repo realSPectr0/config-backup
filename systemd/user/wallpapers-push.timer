@@ -1,0 +1,10 @@
+[Unit]
+Description=Hourly fallback push for wallpapers
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=wallpapers-push.service
+
+[Install]
+WantedBy=timers.target

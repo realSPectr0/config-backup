@@ -43,7 +43,6 @@ quickshell-git
 sherlock
 smbmap
 spicetify-cli
-spotify
 ttf-iosevka
 ttf-rubik-vf
 tty-clock

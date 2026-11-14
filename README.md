@@ -59,6 +59,20 @@ What it does:
 Anything replaced is backed up to `~/.config-backup-before-restore/<timestamp>`.
 Reboot when it finishes.
 
+## Gallery
+
+Other bar setups (switch with `Super+Shift+W`). Colours follow the wallpaper
+via matugen/pywal.
+
+| | |
+|---|---|
+| **Caffyne** | |
+| ![Caffyne with its coffee wallpaper](screenshots/themes/caffyne-coffee.jpg) | ![Caffyne with its skyline wallpaper](screenshots/themes/caffyne-skyline.jpg) |
+| **Nocturne** | |
+| ![Nocturne with a lakeside wallpaper](screenshots/themes/nocturne-lakeside.jpg) | ![Nocturne with a Solo Leveling wallpaper](screenshots/themes/nocturne-igris.jpg) |
+| **Luminary** | |
+| ![Luminary with a pixel-art sakura wallpaper](screenshots/themes/luminary-sakura.jpg) | ![Luminary with an Edgerunners wallpaper](screenshots/themes/luminary-edgerunners.jpg) |
+
 ## Updating the backup (on the main machine)
 
 ```bash

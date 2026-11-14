@@ -6,6 +6,10 @@ QS_LUMINARY_DIR="$HOME/.config/hypr/scripts/quickshell"
 QS_MANAGER="$HOME/.config/hypr/scripts/qs_manager.sh"
 CAFFYNE_DIR="$HOME/.config/caffyne-shell"
 CAFFYNE_START="$HOME/.local/bin/caffyne-shell-local"
+# Lucid (github.com/Sn3akyy1/lucid) lives in the root of ~/.config/quickshell,
+# so a bare `quickshell`/`qs` is Lucid. Installed by hand: its installer was not run.
+LUCID_DIR="$HOME/.config/quickshell"
+LUCID_START="$HOME/.config/lucid/launch-shell.sh"
 THEME_SYNC="$HOME/.config/hypr/scripts/rofi-wallpaper-theme.py"
 HYPR_BAR_THEME="$HOME/.config/hypr/modules/bar-theme.conf"
 BAR_STATE="$HOME/.config/waybar/.last-bar"
@@ -18,14 +22,16 @@ fi
 # Use "qs:<path>" for a quickshell bar launched with quickshell -p.
 # Use "qsm:<path>" for qs_manager.sh-based bars (multi-process).
 # Use "caffyne:<path>" for the standalone Fabric-based Caffyne shell.
+# Use "lucid:<path>" for the full Lucid quickshell desktop.
 declare -A THEMES
-THEMES["  Minimal"]="minmal.jsonc|minimal.css|minimalcolor.css"
-THEMES["  Whitewashed"]="whitewashed.jsonc|whitewashed.css|maincolors.css"
+THEMES["󰍴  Minimal"]="minmal.jsonc|minimal.css|minimalcolor.css"
+THEMES["󰃣  Whitewashed"]="whitewashed.jsonc|whitewashed.css|maincolors.css"
 # PHNexus (github.com/PHNexus/Hyprland-configs): waybar plus its quickshell dock.
-THEMES["  PHNexus"]="phnexus.jsonc|phnexus.css|maincolors.css"
-THEMES["  Nocturne"]="qs:$QS_BAR_DIR||"
-THEMES["  Luminary"]="qsm:$QS_MANAGER||"
-THEMES["  Caffyne"]="caffyne:$CAFFYNE_START||"
+THEMES["󰋘  PHNexus"]="phnexus.jsonc|phnexus.css|maincolors.css"
+THEMES["󰖔  Nocturne"]="qs:$QS_BAR_DIR||"
+THEMES["󰛨  Luminary"]="qsm:$QS_MANAGER||"
+THEMES["󰅶  Caffyne"]="caffyne:$CAFFYNE_START||"
+THEMES["󰖙  Lucid"]="lucid:$LUCID_START||"
 
 if [[ "${1:-}" == "--restore" ]]; then
     CHOSEN=""
@@ -33,20 +39,27 @@ if [[ "${1:-}" == "--restore" ]]; then
         IFS= read -r CHOSEN < "$BAR_STATE"
     fi
     # Preserve the old login behavior if no choice has been saved yet.
-    CHOSEN="${CHOSEN:-  Luminary}"
+    CHOSEN="${CHOSEN:-󰛨  Luminary}"
+    # a choice saved before the menu had icons: match it by name
+    if [[ -z "${THEMES[$CHOSEN]+x}" ]]; then
+        for k in "${!THEMES[@]}"; do
+            [[ "${k#*  }" == "${CHOSEN#*  }" ]] && CHOSEN="$k" && break
+        done
+    fi
 elif [[ -n "${1:-}" ]]; then
     case "${1,,}" in
-        nocturne|qs|quickshell) CHOSEN="  Nocturne" ;;
-        luminary) CHOSEN="  Luminary" ;;
-        caffyne|fabric) CHOSEN="  Caffyne" ;;
-        minimal|minmal) CHOSEN="  Minimal" ;;
-        white|whitewashed) CHOSEN="  Whitewashed" ;;
-        phnexus|nexus) CHOSEN="  PHNexus" ;;
+        nocturne|qs|quickshell) CHOSEN="󰖔  Nocturne" ;;
+        luminary) CHOSEN="󰛨  Luminary" ;;
+        caffyne|fabric) CHOSEN="󰅶  Caffyne" ;;
+        minimal|minmal) CHOSEN="󰍴  Minimal" ;;
+        white|whitewashed) CHOSEN="󰃣  Whitewashed" ;;
+        phnexus|nexus) CHOSEN="󰋘  PHNexus" ;;
+        lucid) CHOSEN="󰖙  Lucid" ;;
         *) CHOSEN="$1" ;;
     esac
 else
     # Build rofi menu
-    MENU=$(printf '%s\n' "${!THEMES[@]}" | sort)
+    MENU=$(printf '%s\n' "${!THEMES[@]}" | awk '{n=$0; sub(/^[^ ]* +/, "", n); print n "\t" $0}' | sort | cut -f2-)
 
     CHOSEN=$(echo "$MENU" | rofi -dmenu \
         -p "Bar" \
@@ -57,7 +70,7 @@ fi
 [[ -z "$CHOSEN" ]] && exit 0
 if [[ -z "${THEMES[$CHOSEN]+x}" ]]; then
     if [[ "${1:-}" == "--restore" ]]; then
-        CHOSEN="  Luminary"
+        CHOSEN="󰛨  Luminary"
     else
         echo "Unknown bar theme: $CHOSEN" >&2
         exit 1
@@ -69,7 +82,7 @@ printf '%s\n' "$CHOSEN" > "$BAR_STATE"
 
 IFS='|' read -r CONFIG STYLE COLORS <<< "${THEMES[$CHOSEN]}"
 
-if [[ "$CHOSEN" == "  Whitewashed" ]]; then
+if [[ "$CHOSEN" == "󰃣  Whitewashed" ]]; then
     ROUNDING=0
 else
     ROUNDING=10
@@ -90,6 +103,10 @@ stop_qs_bar() {
     pkill -f "quickshell.*Floating\.qml" 2>/dev/null || true
     # PHNexus dock
     timeout 3s qs kill -p "$HOME/.local/share/dock-bar" >/dev/null 2>&1 || true
+    # Lucid (never while it holds the session lock: that would leave the screen locked)
+    if [[ "$(timeout 2s qs -p "$LUCID_DIR" ipc call lock isLocked 2>/dev/null)" != "true" ]]; then
+        timeout 3s qs kill -p "$LUCID_DIR" >/dev/null 2>&1 || true
+    fi
 }
 
 stop_caffyne() {
@@ -99,7 +116,22 @@ stop_caffyne() {
     pkill -f "swayidle.*$CAFFYNE_DIR" 2>/dev/null || true
 }
 
-if [[ "$CONFIG" == caffyne:* ]]; then
+if [[ "$CONFIG" == lucid:* ]]; then
+    LUCID_PATH="${CONFIG#lucid:}"
+    killall -q -9 waybar
+    stop_qs_bar
+    stop_caffyne
+    sleep 0.3
+    # Lucid colours itself from the wallpaper it is told about.
+    awww query 2>/dev/null | grep -m1 -oP 'image: \K.*' > "$HOME/.cache/current_wallpaper"
+    # ~/.config/lucid/bin/hyprctl translates Lucid's Lua (0.55+) hyprctl calls
+    # for older Hyprland and passes through on newer.
+    if [[ -x "$LUCID_PATH" ]]; then
+        PATH="$HOME/.config/lucid/bin:$PATH" setsid -f "$LUCID_PATH" >/dev/null 2>&1
+    else
+        PATH="$HOME/.config/lucid/bin:$PATH" setsid -f quickshell -p "$LUCID_DIR" >/dev/null 2>&1
+    fi
+elif [[ "$CONFIG" == caffyne:* ]]; then
     CAFFYNE_PATH="${CONFIG#caffyne:}"
     if [[ ! -x "$CAFFYNE_PATH" ]]; then
         echo "Caffyne launcher is missing or not executable: $CAFFYNE_PATH" >&2
@@ -138,7 +170,7 @@ else
     ln -sf "$WAYBAR_DIR/$STYLE"  "$WAYBAR_DIR/style.css"
     ln -sf "$WAYBAR_DIR/$COLORS" "$WAYBAR_DIR/colors.css"
     waybar &
-    if [[ "$CHOSEN" == "  PHNexus" ]]; then
+    if [[ "$CHOSEN" == "󰋘  PHNexus" ]]; then
         "$HOME/.local/bin/dock-bar" start >/dev/null 2>&1 &
     fi
 fi

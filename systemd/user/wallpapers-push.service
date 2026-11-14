@@ -1,0 +1,8 @@
+[Unit]
+Description=Commit and push new wallpapers
+
+[Service]
+Type=oneshot
+# Wait for file copies to finish before committing
+ExecStartPre=/usr/bin/sleep 60
+ExecStart=/home/arch/Documents/.dw/push.sh

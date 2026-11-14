@@ -1,0 +1,98 @@
+#####################
+### LOOK AND FEEL ###
+#####################
+
+# https://wiki.hypr.land/Configuring/Variables/#general
+general {
+    gaps_in = 5
+    gaps_out = 12
+
+    border_size = 4
+
+    col.active_border = rgba(f2c262ee) rgba(dbef91ee) 45deg
+    col.inactive_border = rgba(f2c262aa)
+
+    resize_on_border = false
+    allow_tearing = false
+    layout = dwindle
+}
+
+# https://wiki.hypr.land/Configuring/Variables/#decoration
+decoration {
+    rounding = 10
+    rounding_power = 2
+
+    active_opacity = 1
+    inactive_opacity = 0.8
+    dim_inactive = false
+
+    shadow {
+        enabled = true
+        range = 100
+        render_power = 3
+        color = rgba(1a1a1aff)
+    }
+
+    blur {
+        enabled = true
+        size = 9
+        passes = 2
+        noise = 0.06
+        contrast = 1.5
+        xray = false
+        brightness = 1
+        vibrancy = 1
+        new_optimizations = true
+        ignore_opacity = true
+    }
+}
+
+# https://wiki.hypr.land/Configuring/Dwindle-Layout/
+dwindle {
+    # Removed in Hyprland 0.56; keep it for 0.54 without a config error on newer.
+    # hyprlang noerror true
+    pseudotile = true
+    # hyprlang noerror false
+    preserve_split = true
+}
+
+# https://wiki.hypr.land/Configuring/Master-Layout/
+master {
+    new_status = master
+}
+
+# https://wiki.hypr.land/Configuring/Variables/#misc
+misc {
+    force_default_wallpaper = -1
+    disable_hyprland_logo = false
+}
+
+#############
+### INPUT ###
+#############
+
+# https://wiki.hypr.land/Configuring/Variables/#input
+input {
+    kb_layout = us
+    kb_variant =
+    kb_model =
+    kb_options =
+    # was us,cn + grp:alt_shift_toggle: Alt+Shift flipped to the cn layout (same keys
+    # as us) and the bar showed CN. Chinese input is fcitx5 pinyin on Super+Space.
+    kb_rules =
+
+    follow_mouse = 1
+    sensitivity = 0
+
+    touchpad {
+        natural_scroll = false
+    }
+}
+
+# https://wiki.hypr.land/Configuring/Gestures
+gesture = 3, horizontal, workspace
+
+device {
+    name = epic-mouse-v1
+    sensitivity = -0.5
+}

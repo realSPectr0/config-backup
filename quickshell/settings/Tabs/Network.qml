@@ -294,7 +294,10 @@ Item {
                         });
                     }
                 }
-                page.networks = out;
+                // Reassigning the model rebuilds every row and wipes the password box,
+                // so only swap it when something changed and no password prompt is open.
+                if (page.pendingSsid === "" && JSON.stringify(out) !== JSON.stringify(page.networks))
+                    page.networks = out;
             }
         }
 

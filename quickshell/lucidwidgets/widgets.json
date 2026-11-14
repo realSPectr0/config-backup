@@ -1,0 +1,349 @@
+{
+  "nextId": 125,
+  "boardFull": true,
+  "laidScale": 1,
+  "preset": "",
+  "saved": [],
+  "last": [
+    {
+      "uid": "w1",
+      "type": "visualiser",
+      "variant": "bars",
+      "wx": 0,
+      "wy": 940,
+      "bw": 1920,
+      "bh": 140,
+      "pinned": true,
+      "zoom": 1,
+      "zOrder": 264,
+      "screenName": "",
+      "opts": {
+        "density": "fine",
+        "tint": "accent",
+        "frost": true,
+        "rounded": true,
+        "flip": false,
+        "idleFade": true,
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w101",
+      "type": "clock",
+      "variant": "digital",
+      "wx": 20,
+      "wy": 68,
+      "bw": 280,
+      "bh": 148,
+      "pinned": false,
+      "zoom": 0.75,
+      "zOrder": 272,
+      "screenName": "",
+      "opts": {
+        "hourMode": "12",
+        "seconds": false,
+        "dot": true,
+        "showDate": true,
+        "shape": "cookie9",
+        "zones": "eu",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w113",
+      "type": "calendar",
+      "variant": "month",
+      "wx": 20,
+      "wy": 195,
+      "bw": 300,
+      "bh": 306,
+      "pinned": false,
+      "zoom": 0.75,
+      "zOrder": 243,
+      "screenName": "",
+      "opts": {
+        "showMonthName": true,
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w100",
+      "type": "media",
+      "variant": "row",
+      "wx": 20,
+      "wy": 446,
+      "bw": 330,
+      "bh": 118,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 286,
+      "screenName": "",
+      "opts": {
+        "artTint": false,
+        "showProgress": true,
+        "scroll": true,
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w97",
+      "type": "system",
+      "variant": "rings",
+      "wx": 1580,
+      "wy": 260,
+      "bw": 320,
+      "bh": 150,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 282,
+      "screenName": "",
+      "opts": {
+        "showCpu": true,
+        "showRam": true,
+        "showDisk": true,
+        "showTemp": false,
+        "showGpu": false,
+        "interval": "2",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w99",
+      "type": "thermal",
+      "variant": "rings",
+      "wx": 1584,
+      "wy": 426,
+      "bw": 316,
+      "bh": 158,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 283,
+      "screenName": "",
+      "opts": {
+        "showFans": true,
+        "showControls": true,
+        "interval": "2",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w116",
+      "type": "system",
+      "variant": "network",
+      "wx": 1580,
+      "wy": 600,
+      "bw": 320,
+      "bh": 170,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 284,
+      "screenName": "",
+      "opts": {
+        "showCpu": true,
+        "showRam": true,
+        "showDisk": true,
+        "showTemp": false,
+        "showGpu": false,
+        "interval": "2",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w118",
+      "type": "github",
+      "variant": "year",
+      "wx": 1448,
+      "wy": 68,
+      "bw": 452,
+      "bh": 176,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 285,
+      "screenName": "",
+      "opts": {
+        "months": true,
+        "user": "realSpectr0",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w120",
+      "type": "weather",
+      "variant": "forecast",
+      "wx": 261,
+      "wy": 68,
+      "bw": 320,
+      "bh": 232,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 270,
+      "screenName": "",
+      "opts": {
+        "tone": "auto"
+      }
+    }
+  ],
+  "stash": [],
+  "instances": [
+    {
+      "uid": "w1",
+      "type": "visualiser",
+      "variant": "bars",
+      "wx": 0,
+      "wy": 940,
+      "bw": 1920,
+      "bh": 140,
+      "pinned": true,
+      "zoom": 1,
+      "zOrder": 294,
+      "screenName": "",
+      "opts": {
+        "density": "fine",
+        "tint": "accent",
+        "frost": true,
+        "rounded": true,
+        "flip": false,
+        "idleFade": true,
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w101",
+      "type": "clock",
+      "variant": "digital",
+      "wx": 20,
+      "wy": 68,
+      "bw": 280,
+      "bh": 148,
+      "pinned": false,
+      "zoom": 0.75,
+      "zOrder": 308,
+      "screenName": "",
+      "opts": {
+        "hourMode": "12",
+        "seconds": false,
+        "dot": true,
+        "showDate": true,
+        "shape": "cookie9",
+        "zones": "eu",
+        "tone": "surface"
+      }
+    },
+    {
+      "uid": "w100",
+      "type": "media",
+      "variant": "row",
+      "wx": 20,
+      "wy": 443,
+      "bw": 330,
+      "bh": 118,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 305,
+      "screenName": "",
+      "opts": {
+        "artTint": false,
+        "showProgress": true,
+        "scroll": true,
+        "tone": "surface"
+      }
+    },
+    {
+      "uid": "w97",
+      "type": "system",
+      "variant": "rings",
+      "wx": 1580,
+      "wy": 260,
+      "bw": 320,
+      "bh": 150,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 298,
+      "screenName": "",
+      "opts": {
+        "showCpu": true,
+        "showRam": true,
+        "showDisk": true,
+        "showTemp": false,
+        "showGpu": false,
+        "interval": "2",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w99",
+      "type": "thermal",
+      "variant": "rings",
+      "wx": 1584,
+      "wy": 426,
+      "bw": 316,
+      "bh": 158,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 299,
+      "screenName": "",
+      "opts": {
+        "showFans": true,
+        "showControls": true,
+        "interval": "2",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w116",
+      "type": "system",
+      "variant": "network",
+      "wx": 1580,
+      "wy": 600,
+      "bw": 320,
+      "bh": 170,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 309,
+      "screenName": "",
+      "opts": {
+        "showCpu": true,
+        "showRam": true,
+        "showDisk": true,
+        "showTemp": false,
+        "showGpu": false,
+        "interval": "2",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w118",
+      "type": "github",
+      "variant": "year",
+      "wx": 1084,
+      "wy": 68,
+      "bw": 452,
+      "bh": 176,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 310,
+      "screenName": "",
+      "opts": {
+        "months": true,
+        "user": "realSpectr0",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w120",
+      "type": "weather",
+      "variant": "forecast",
+      "wx": 20,
+      "wy": 195,
+      "bw": 320,
+      "bh": 232,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 307,
+      "screenName": "",
+      "opts": {
+        "tone": "surface"
+      }
+    }
+  ]
+}

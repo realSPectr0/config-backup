@@ -1,0 +1,13 @@
+[Unit]
+Description=BallsDex spawn identifier bot
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/ballsdex-identifier
+EnvironmentFile=%h/ballsdex-identifier/.env
+ExecStart=%h/ballsdex-identifier/.venv/bin/python bot.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

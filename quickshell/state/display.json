@@ -2,20 +2,25 @@
   "monitors": {
     "DP-4": {
       "mode": "1920x1080@200.07",
-      "position": "1536x20",
+      "position": "3456x-57",
       "scale": 1,
       "disabled": false
     },
     "eDP-1": {
       "mode": "1920x1200@165.01",
-      "position": "0x76",
+      "position": "1920x0",
       "disabled": false,
       "scale": 1.25
     },
     "HDMI-A-1": {
-      "mode": "1920x1080@74.97",
-      "position": "3456x10",
+      "mode": "1920x1080@200.07",
+      "position": "3456x-58",
       "disabled": false,
+      "scale": 1
+    },
+    "DP-5": {
+      "mode": "1920x1080@74.97",
+      "position": "5376x-57",
       "scale": 1
     }
   }

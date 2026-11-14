@@ -1,0 +1,60 @@
+{
+  "pinnedApps": [
+    {
+      "appId": "zen",
+      "appKey": "zen",
+      "command": "/opt/zen-browser-bin/zen-bin",
+      "iconName": "zen-browser",
+      "name": "Zen Browser"
+    },
+    {
+      "appId": "VSCodium",
+      "appKey": "codium",
+      "command": "/usr/bin/codium",
+      "iconName": "vscodium",
+      "name": "VSCodium"
+    },
+    {
+      "appId": "spotify",
+      "appKey": "spotify",
+      "command": "spotify-launcher",
+      "iconName": "spotify-launcher",
+      "name": "Spotify"
+    },
+    {
+      "appId": "discord",
+      "appKey": "discord",
+      "command": "/usr/bin/discord",
+      "iconName": "discord",
+      "name": "Discord"
+    },
+    {
+      "appId": "org.gnome.Nautilus",
+      "appKey": "org.gnome.Nautilus",
+      "command": "nautilus --new-window",
+      "iconName": "org.gnome.Nautilus",
+      "name": "Files"
+    },
+    {
+      "appId": "steam",
+      "appKey": "steam",
+      "command": "/usr/bin/steam",
+      "iconName": "steam",
+      "name": "Steam"
+    },
+    {
+      "appId": "proton.vpn.app.gtk",
+      "appKey": "proton.vpn.app.gtk",
+      "command": "protonvpn-app",
+      "iconName": "proton-vpn-logo",
+      "name": "Proton VPN"
+    },
+    {
+      "appId": "kitty",
+      "appKey": "kitty",
+      "command": "kitty",
+      "iconName": "kitty",
+      "name": "kitty"
+    }
+  ]
+}

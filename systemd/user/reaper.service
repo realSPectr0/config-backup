@@ -1,0 +1,10 @@
+[Unit]
+Description=Close apps (Discord, Zen, then fallback list) when RAM usage exceeds 14.6 GiB
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/reaper
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

@@ -4,6 +4,7 @@
 /* GLOBAL STYLES                                                                  */
 /* ============================================================================== */
 * {
+    font-family: "JetBrainsMono Nerd Font Propo", "Symbols Nerd Font", sans-serif;
     font-weight: bold;
     font-size: 13px;
     transition: all 0.5s cubic-bezier(0, 0.5, 0.35, 1);
@@ -53,7 +54,6 @@ window#waybar {
     text-shadow: none; 
     box-shadow: 0 0 0px #000000;
     min-width: 28px;
-    font-family: monospace;
     font-size: 13px;
 }
 
@@ -68,6 +68,17 @@ window#waybar {
     min-width: 28px;
     font-family: "JetBrainsMono NFM";
     font-size: 17px;
+}
+
+/* battery sits in its own block, outside the settings drawer */
+#battery {
+    background-color: rgba(10, 10, 12, 0.85);
+    border-radius: 12px;
+    padding: 1px 11px 3px 11px;
+    margin: -1px 4px -1px 1px;
+    color: #fafafa;
+    text-shadow: none;
+    font-size: 12px;
 }
 
 #custom-logo {
@@ -134,18 +145,42 @@ window#waybar {
 #cpu,
 #memory,
 #temperature,
-#battery,
 #power-profiles-daemon,
 #tray,
 #pulseaudio,
 #backlight {
     background-color: transparent;
-    color: rgb(255, 255, 255);
-    margin: 2px;
-    padding: 0 3px; 
-    min-width: 15px; 
+    color: #fafafa;
+    margin: 0;
+    padding: 0 6px;
+    min-width: 15px;
     text-shadow: none;
     font-size: 12px;
+}
+
+/* drawer toggles */
+#custom-monitor,
+#custom-settings {
+    font-size: 14px;
+    padding: 0 6px 0 2px;
+}
+
+#temperature.critical,
+#battery.critical:not(.charging) {
+    color: #ff5c6c;
+}
+
+#battery.warning:not(.charging) {
+    color: #ffb454;
+}
+
+#tray {
+    padding: 0 4px 0 8px;
+}
+
+#tray > .needs-attention {
+    background-color: alpha(@color9, 0.35);
+    border-radius: 6px;
 }
 
 /* ============================================================================== */
@@ -194,6 +229,7 @@ window#waybar {
 /* HOVER EFFECTS (EXPANDING)                                                      */
 /* ============================================================================== */
 #clock:hover,
+#battery:hover,
 #custom-logo:hover,
 #custom-recorder:hover {
     background-color: #141417;
@@ -217,14 +253,12 @@ window#waybar {
 #battery:hover,
 #pulseaudio:hover,
 #backlight:hover {
-    border-radius: 7px;
-    padding: 0 6px;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 #custom-monitor:hover,
 #custom-settings:hover {
-    border-radius: 7px;
-    padding: 0 6px;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 /* ============================================================================== */

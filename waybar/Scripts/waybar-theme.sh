@@ -32,6 +32,8 @@ THEMES["󰖔  Nocturne"]="qs:$QS_BAR_DIR||"
 THEMES["󰛨  Luminary"]="qsm:$QS_MANAGER||"
 THEMES["󰅶  Caffyne"]="caffyne:$CAFFYNE_START||"
 THEMES["󰖙  Lucid"]="lucid:$LUCID_START||"
+# No bar at all: just stops whatever bar is running.
+THEMES["󰜺  None"]="none:||"
 
 if [[ "${1:-}" == "--restore" ]]; then
     CHOSEN=""
@@ -55,6 +57,7 @@ elif [[ -n "${1:-}" ]]; then
         white|whitewashed) CHOSEN="󰃣  Whitewashed" ;;
         phnexus|nexus) CHOSEN="󰋘  PHNexus" ;;
         lucid) CHOSEN="󰖙  Lucid" ;;
+        none|nothing|off) CHOSEN="󰜺  None" ;;
         *) CHOSEN="$1" ;;
     esac
 else
@@ -116,11 +119,17 @@ stop_caffyne() {
     pkill -f "swayidle.*$CAFFYNE_DIR" 2>/dev/null || true
 }
 
-if [[ "$CONFIG" == lucid:* ]]; then
+if [[ "$CONFIG" == none:* ]]; then
+    killall -q -9 waybar
+    stop_qs_bar
+    stop_caffyne
+elif [[ "$CONFIG" == lucid:* ]]; then
     LUCID_PATH="${CONFIG#lucid:}"
     killall -q -9 waybar
     stop_qs_bar
     stop_caffyne
+    # Lucid has its own LucidShot; drop the standalone one other bars use.
+    timeout 3s qs kill -p "$LUCID_DIR/lucid-snap.qml" >/dev/null 2>&1 || true
     sleep 0.3
     # Lucid colours itself from the wallpaper it is told about.
     awww query 2>/dev/null | grep -m1 -oP 'image: \K.*' > "$HOME/.cache/current_wallpaper"

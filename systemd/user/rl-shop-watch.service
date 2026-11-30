@@ -1,0 +1,7 @@
+[Unit]
+Description=Check Rocket League item shop for Cristiano wheels
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/rl-shop-watch

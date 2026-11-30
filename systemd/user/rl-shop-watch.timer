@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Rocket League shop every 30 min
+
+[Timer]
+OnBootSec=2min
+OnCalendar=*:05/30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

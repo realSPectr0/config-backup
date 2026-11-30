@@ -73,8 +73,32 @@ fi
 
 [ "$IS_VIDEO" = 1 ] && setsid -f "$VIDEO_HELPER" start "$WALLPAPER" >/dev/null 2>&1
 
-# Generate colors (smart matugen - picks best preference per wallpaper)
-python3 "$SCRIPT_DIR/matugen-smart.py" "$IMG"
+# Generate colors with wallust (~/.config/wallust). Switched from matugen-smart.py
+# on 2026-11-16: matugen's Material palettes came out pastel/dark with invented
+# hues. To revert: swap these lines back (backup: wallpaper.sh.pre-wallust).
+# python3 "$SCRIPT_DIR/matugen-smart.py" "$IMG"
+# wallust's kmeans backend reads every pixel (15s+ on a 2.5K image), so feed it a
+# cached 480px thumbnail instead (~1s, same palette).
+THUMB_DIR="$HOME/.cache/wallust-thumbs"
+mkdir -p "$THUMB_DIR"
+THUMB="$THUMB_DIR/$(printf '%s' "$IMG" | md5sum | cut -c1-16).png"
+if [ ! -f "$THUMB" ] || [ "$IMG" -nt "$THUMB" ]; then
+    python3 -c "import sys;from PIL import Image;i=Image.open(sys.argv[1]).convert('RGB');i.thumbnail((480,480));i.save(sys.argv[2])" "$IMG" "$THUMB" 2>/dev/null || THUMB="$IMG"
+fi
+# Grayscale/B&W wallpapers: kmeans errors "Not enough colors!" (-> matugen invents
+# blue/purple) and saturation=40 turns tint noise green/purple, so use a no-saturation
+# fastresize config when the image has essentially no chroma.
+WALLUST_CFG=()
+if python3 -W ignore -c "import sys;from PIL import Image;p=Image.open(sys.argv[1]).convert('RGB').getdata();c=sorted(max(x)-min(x) for x in p);sys.exit(0 if c[int(len(c)*.95)]<8 else 1)" "$THUMB" 2>/dev/null; then
+    WALLUST_CFG=(-C "$HOME/.config/wallust/wallust-gray.toml")
+fi
+# 2026-11-22: palette-from-image.py = real wallpaper hues only, muted (matugen invented pink/purple). matugen = fallback.
+python3 "$SCRIPT_DIR/palette-from-image.py" "$THUMB" "$COLORS_JSON" || python3 "$SCRIPT_DIR/matugen-smart.py" "$THUMB"
+# Hybrid (2026-11-20): snap invented hues back to ones in the image + bold matugen
+# accent in color4/12. Revert: delete this line (backup: wallpaper.sh.pre-accentfix).
+# python3 "$SCRIPT_DIR/wal-accent-fix.py" "$THUMB" "$COLORS_JSON" || true  # wallust-only fix
+# point colors.json's "wallpaper" at the real image, not the thumbnail
+python3 -c "import json,sys;p=sys.argv[1];d=json.load(open(p));d['wallpaper']=sys.argv[2];json.dump(d,open(p,'w'),indent=4)" "$COLORS_JSON" "$IMG" 2>/dev/null || true
 
 # Regenerate Pywal-compatible outputs from the same palette. This keeps Kitty,
 # legacy Rofi themes, shell colors, and other Pywal consumers in sync.
@@ -128,7 +152,10 @@ bash ~/tauon/sync-theme.sh 2>/dev/null
 # Sync swaync colors
 # PHNexus swaync style in use; regenerating would overwrite it
 # bash "$SCRIPT_DIR/swaync-colors.sh" 2>/dev/null
-# Recolour the Lucid shell (and its lock) from this wallpaper; Lucid-only.
-[ -x "$HOME/.config/lucid/recolour.sh" ] && "$HOME/.config/lucid/recolour.sh" "$IMG" &>/dev/null &
+# Lucid's own recolour (scheme-tonal-spot) disabled 2026-11-16: it ran last and
+# overrode the Hyprland borders. Only the matugen-smart palette above is used now.
+# [ -x "$HOME/.config/lucid/recolour.sh" ] && "$HOME/.config/lucid/recolour.sh" "$IMG" &>/dev/null &
+# Lucid shell + lock get the same matugen-smart palette as everything else.
+python3 "$SCRIPT_DIR/lucid-from-wal.py" &>/dev/null &
 
 echo "Wallpaper: $(basename "$WALLPAPER")"

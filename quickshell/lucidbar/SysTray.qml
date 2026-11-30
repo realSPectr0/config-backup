@@ -50,6 +50,8 @@ BarPill {
         if (!raw)
             return "";
 
+        if (raw.startsWith("image://icon//"))
+            return "file://" + raw.substring(13).split("?")[0];
         const qIdx = raw.indexOf("?path=");
         if (qIdx === -1)
             return raw;
@@ -590,6 +592,8 @@ BarPill {
             if (!raw)
                 return "";
 
+            if (raw.startsWith("image://icon//"))
+                return "file://" + raw.substring(13).split("?")[0];
             const qIdx = raw.indexOf("?path=");
             if (qIdx === -1)
                 return raw;

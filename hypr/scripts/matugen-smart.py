@@ -125,7 +125,7 @@ def build_palette(colors: dict) -> dict:
             "color11": colors.get("tertiary", "#d9bde3"),
             "color12": colors.get("primary_container", "#5093e3"),
             "color13": colors.get("tertiary_container", "#9f5db1"),
-            "color14": colors.get("on_primary_container", "#d2e4ff"),
+            "color14": colors.get("primary", "#d2e4ff"),  # on_primary_container can be black
             "color15": colors.get("on_surface", "#e1e2e9"),
         },
     }

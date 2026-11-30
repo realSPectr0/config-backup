@@ -156,6 +156,15 @@ route_nocturne_notifications() {
 
 if [[ "$TARGET" == "notifications" && "$ACTION" =~ ^(open|toggle|close)$ ]]; then
     route_nocturne_notifications "$ACTION" && exit 0
+    # No quickshell bar (e.g. "none" bar mode): fall back to swaync's panel
+    if pgrep -x swaync >/dev/null; then
+        case "$ACTION" in
+            open)   swaync-client -op -sw ;;
+            close)  swaync-client -cp -sw ;;
+            toggle) swaync-client -t -sw ;;
+        esac
+        exit 0
+    fi
 fi
 
 # -----------------------------------------------------------------------------

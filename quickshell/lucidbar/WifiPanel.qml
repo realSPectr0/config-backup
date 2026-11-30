@@ -741,9 +741,9 @@ Item {
             "attemptedWithNewPassword": false,
             "failReason": ""
         });
-        if (root.activeNetwork && root.activeNetwork.name !== network.name)
-            root.activeNetwork.disconnect();
-
+        // No explicit disconnect of the current network: NM swaps the active
+        // connection itself, and a racing Deactivate aborts the new iwd
+        // Network.Connect ("net.connman.iwd.Aborted").
         connectTimeoutTimer.targetNetwork = network;
         connectTimeoutTimer.restart();
         network.connect();
@@ -758,9 +758,9 @@ Item {
             "passwordText": password,
             "failReason": ""
         });
-        if (root.activeNetwork && root.activeNetwork.name !== network.name)
-            root.activeNetwork.disconnect();
-
+        // No explicit disconnect of the current network: NM swaps the active
+        // connection itself, and a racing Deactivate aborts the new iwd
+        // Network.Connect ("net.connman.iwd.Aborted").
         connectTimeoutTimer.targetNetwork = network;
         connectTimeoutTimer.restart();
         network.connectWithPsk(password);

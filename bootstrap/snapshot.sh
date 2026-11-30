@@ -29,7 +29,8 @@ log "Home dotfiles (secrets are NOT copied; see README)"
 cp -a "$HOME/.bashrc" "$HOME/.bash_profile" "$HOME/.gtkrc-2.0" "$boot/home-dotfiles/" 2>/dev/null || true
 
 log "~/.local/bin helpers"
-for f in caffyne-control caffyne-fastfetch fabric-cli reaper ani-cli settings calweather; do
+for f in caffyne-control caffyne-fastfetch fabric-cli reaper ani-cli settings calweather \
+         batterypopup volumepopup wlogout-launch.sh rl-shop-watch; do
     [[ -f "$HOME/.local/bin/$f" ]] && cp -a "$HOME/.local/bin/$f" "$boot/local-bin/"
 done
 

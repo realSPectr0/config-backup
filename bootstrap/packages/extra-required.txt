@@ -38,3 +38,4 @@ wf-recorder
 python-pip
 bluez
 pkgconf
+bibata-cursor-theme-bin

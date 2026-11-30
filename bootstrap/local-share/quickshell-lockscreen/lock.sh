@@ -8,7 +8,7 @@ export QML2_IMPORT_PATH="$DIR/imports:$QML2_IMPORT_PATH"
 export QML_XHR_ALLOW_FILE_READ=1
 
 # Change theme here if you want
-export QS_THEME="${1:-pixel-night-city}"
+export QS_THEME="${1:-pixel-dusk-city}"
 
 echo "Locking with Quickshell using theme: $QS_THEME"
 

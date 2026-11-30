@@ -11,6 +11,10 @@ if [[ -e .git/MERGE_HEAD || -d .git/rebase-merge || -d .git/rebase-apply ]]; the
   exit 0
 fi
 
+# Refresh bootstrap/ (package lists, ~/.local helpers, wallpapers) so the
+# restore script always matches this machine. Not fatal if it fails.
+"$HOME/.config/bootstrap/snapshot.sh" >/dev/null || echo "snapshot.sh failed; pushing config only."
+
 git add -A
 
 if ! git diff --cached --quiet; then

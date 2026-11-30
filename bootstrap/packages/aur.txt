@@ -10,7 +10,9 @@ cbonsai
 cliamp-bin
 dawn
 debtap
+dgop
 discordo-git
+dms-shell
 dms-shell-hyprland
 dms-shell-niri
 exploit-db
@@ -27,6 +29,7 @@ legcord-bin
 masterpdfeditor
 mimikatz
 minecraft-launcher
+mpvpaper
 mssql-tools
 netexec
 nordvpn-bin

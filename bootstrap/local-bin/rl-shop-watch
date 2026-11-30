@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Watches the Rocket League item shop (via RL Garage, rlshop.gg fallback) for wanted items.
+# Run by rl-shop-watch.timer. Notifies once per item per shop day.
+set -uo pipefail
+UA="Mozilla/5.0 (X11; Linux x86_64; rv:130.0) Gecko/20100101 Firefox/130.0"
+STATE="$HOME/.local/state/rl-shop-watch"; mkdir -p "$STATE"
+LOG="$STATE/log"
+DAY=$(date -u +%F)                       # shop resets 00:00 UTC
+
+# WANT: "Label|item path (exact slug, no variants)|exact display name|allowed paints (regex on paint slug; empty = any)"
+#   unpainted listings have no paint -> paint slug "unpainted"
+WANT=(
+  "Cristiano wheels|wheels/cristiano|Cristiano|^(unpainted|black)$"
+  "Neural Network decal|decals/global/neural-network|Global: Neural Network|"
+)
+
+html=$(curl -fsL --max-time 30 -A "$UA" https://rocket-league.com/items/shop 2>/dev/null)
+src=garage
+if ! grep -q 'rlg-item-shop__name' <<<"$html"; then
+  html=$(curl -fsL --max-time 30 -A "$UA" https://rlshop.gg/ 2>/dev/null); src=rlshop
+fi
+if [[ -z "$html" ]]; then echo "$(date -Is) fetch failed" >>"$LOG"; exit 1; fi
+
+found=()
+for w in "${WANT[@]}"; do
+  IFS='|' read -r label path name paints <<<"$w"
+  short=${name##*: }; key=${path//\//_}
+  slug=${path##*/}
+  # every listing of this exact slug (+ optional /paint or ?paint=), so "cristiano" won't match "cristiano-anodized"
+  hits=$(grep -oE "/items?/([a-z0-9-]+/)*([0-9]+-)?${slug}(/[a-z]+|\?[^\"]*)?\"" <<<"$html" | grep -E "${path}|/[0-9]+-${slug}|/${slug}" | sort -u)
+  hit=""; paint=""
+  while IFS= read -r h; do
+    [[ -z $h ]] && continue
+    p=$(grep -oE "(${slug}/|paint=)[a-z]+" <<<"$h" | sed -E 's#.*[/=]##'); p=${p:-unpainted}
+    if [[ -z $paints ]] || grep -qE "$paints" <<<"$p"; then hit=$h; paint=$p; break; fi
+    echo "$(date -Is) [$src] skip $label ($p paint)" >>"$LOG"
+  done <<<"$hits"
+  if [[ -z $hits ]]; then   # URL scheme changed? fall back to name match (paint unknown)
+    hit=$(grep -oE ">\s*(${name}|${short})\s*<" <<<"$html" | head -1); [[ -n $hit ]] && paint="paint unknown"
+  fi
+  if [[ -n $hit ]]; then
+    found+=("$label")
+    echo "$(date -Is) [$src] FOUND $label ${paint:-} :: $hit" >>"$LOG"
+    if [[ ! -e "$STATE/notified-$key-$DAY" ]]; then
+      touch "$STATE/notified-$key-$DAY"
+      msg="$label${paint:+ ($paint)} is in the Rocket League item shop RIGHT NOW!"
+      notify-send -u critical -a "Rocket League" -i applications-games "🚗 ${label^^} IN SHOP" "$msg" || true
+      [[ -n "${RL_NTFY_TOPIC:-}" ]] && curl -s -H "Priority: urgent" -d "$msg" "https://ntfy.sh/$RL_NTFY_TOPIC" >/dev/null || true
+    fi
+  fi
+done
+[[ ${#found[@]} -eq 0 ]] && echo "$(date -Is) [$src] nothing wanted in shop" >>"$LOG"
+find "$STATE" -name 'notified-*' -mtime +3 -delete 2>/dev/null
+tail -n 500 "$LOG" >"$LOG.tmp" && mv "$LOG.tmp" "$LOG"

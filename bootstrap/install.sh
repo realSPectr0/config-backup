@@ -349,6 +349,26 @@ restore_local_files() {
     cp -an "$boot/wallpapers/." "$HOME/Pictures/Wallpapers/"
 }
 
+# Make ~/.config a checkout of the backup repo so config-autopush keeps
+# working on this machine. Tracked files the restore didn't copy (README,
+# bootstrap/, ...) are checked out too, or the first auto-push would delete them.
+config_git_ok=0
+setup_config_git() {
+    log "Linking ~/.config to the backup git repo"
+    local cfg="$HOME/.config"
+    if [[ "$(cd "$repo_root" && pwd -P)" == "$(cd "$cfg" && pwd -P)" ]]; then
+        config_git_ok=1; return 0
+    fi
+    if [[ -e "$cfg/.git" ]]; then
+        warn "$cfg/.git already exists; leaving it alone"
+        return 0
+    fi
+    cp -a "$repo_root/.git" "$cfg/.git" || { failed+=("~/.config git setup"); return 0; }
+    git -C "$cfg" reset -q
+    git -C "$cfg" ls-files -d -z | xargs -0 -r git -C "$cfg" checkout -q HEAD --
+    config_git_ok=1
+}
+
 # Clone an upstream repo at the snapshot's base commit and apply local edits.
 clone_and_patch() {
     local url="$1" dst="$2" base_file="$3" patch="$4"
@@ -527,8 +547,8 @@ configure_user_session() {
     if have gsettings; then
         gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark' 2>/dev/null || true
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
-        gsettings set org.gnome.desktop.interface icon-theme 'breeze' 2>/dev/null || true
-        gsettings set org.gnome.desktop.interface cursor-theme 'default' 2>/dev/null || true
+        gsettings set org.gnome.desktop.interface icon-theme 'breeze-dark' 2>/dev/null || true
+        gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice' 2>/dev/null || true
     fi
     # Create the folders user-dirs.dirs points at, or xdg-user-dirs-update
     # resets them all to $HOME.
@@ -542,17 +562,27 @@ configure_user_session() {
     log "Enabling user services"
     # A running user manager exists on a normal login; fall back to plain
     # symlinks when there isn't one (e.g. installing over SSH or in a chroot).
-    local svc units=(reaper.service mpd.service startpage-media.service startpage-stats.service)
+    local svc units=(reaper.service mpd.service startpage-media.service startpage-stats.service
+                     ydotool.service rl-shop-watch.timer)
+    # Auto-push only once ~/.config is a checkout of the backup repo, and only
+    # for the same username: otherwise the /home/arch path rewrites would be
+    # pushed back to the repo.
+    if (( config_git_ok )) && [[ "$HOME" == "$source_home" ]]; then
+        units+=(config-autopush.timer)
+    else
+        warn "not enabling config-autopush.timer (~/.config not a repo checkout, or different \$HOME)"
+    fi
     if systemctl --user daemon-reload 2>/dev/null; then
         for svc in "${units[@]}"; do
             systemctl --user enable "$svc" >/dev/null 2>&1 || warn "could not enable $svc"
         done
     else
-        mkdir -p "$HOME/.config/systemd/user/default.target.wants"
         for svc in "${units[@]}"; do
-            local unit="$HOME/.config/systemd/user/$svc"
+            local unit="$HOME/.config/systemd/user/$svc" target=default.target.wants
+            [[ "$svc" == *.timer ]] && target=timers.target.wants
             [[ -f "$unit" ]] || unit="/usr/lib/systemd/user/$svc"
-            [[ -f "$unit" ]] && ln -sfn "$unit" "$HOME/.config/systemd/user/default.target.wants/$svc"
+            mkdir -p "$HOME/.config/systemd/user/$target"
+            [[ -f "$unit" ]] && ln -sfn "$unit" "$HOME/.config/systemd/user/$target/$svc"
         done
         return 0
     fi
@@ -586,6 +616,7 @@ main() {
     fi
     restore_dotfiles
     restore_local_files
+    setup_config_git
     restore_rofi
     restore_caffyne_shell
     configure_gpu

@@ -107,6 +107,7 @@ nano
 nautilus
 ncdu
 ncmpcpp
+neomutt
 neovim
 net-tools
 network-manager-applet

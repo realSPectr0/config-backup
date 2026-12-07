@@ -8,7 +8,7 @@
   "bars": {
     "configs": [
       {
-        "monitor": 2,
+        "monitor": 0,
         "bars": [
           {
             "alignment": "bottom",
@@ -141,8 +141,8 @@
         },
         {
           "key": "Media",
-          "grid_x": 16,
-          "grid_y": 9,
+          "grid_x": 12,
+          "grid_y": 7,
           "ax": "right",
           "dx": 0,
           "ry": 0.8
@@ -157,8 +157,8 @@
         },
         {
           "key": "Weather",
-          "grid_x": 16,
-          "grid_y": 6,
+          "grid_x": 12,
+          "grid_y": 5,
           "ax": "right",
           "dx": 0,
           "ry": 0.5555555555555556

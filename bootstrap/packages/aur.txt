@@ -5,6 +5,7 @@ betterlockscreen
 blackarch-mirrorlist
 bloodhound
 bluetuith
+brave-bin
 burpsuite
 cbonsai
 cliamp-bin

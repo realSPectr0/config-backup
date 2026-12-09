@@ -26,6 +26,8 @@ hl.env("SDL_IM_MODULE", "fcitx")
 hl.env("GLFW_IM_MODULE", "ibus")
 hl.env("AQ_DRM_DEVICES", home .. "/.config/hypr/nvidia-card:" .. home .. "/.config/hypr/intel-card")
 hl.env("bitdepth", "10")
+-- WebKitGTK 2.54 + NVIDIA: DMA-BUF renderer shows blank/blurred windows and pins a CPU core
+hl.env("WEBKIT_DISABLE_DMABUF_RENDERER", "1")
 
 ---------------- AUTOSTART ----------------
 hl.on("hyprland.start", function()

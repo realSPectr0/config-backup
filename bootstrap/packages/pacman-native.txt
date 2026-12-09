@@ -200,6 +200,7 @@ virtualbox
 vlc
 vulkan-tools
 waifu2x-ncnn-vulkan
+waybar
 wget
 wine
 wireless_tools

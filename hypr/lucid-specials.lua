@@ -14,7 +14,7 @@ return {
             { name = "Discord", cmd = "exec '/usr/bin/discord' '--ozone-platform=wayland' '--enable-features=WebRTCPipeWireCapturer'", class = { "discord" } },
         } },
         todo = { enabled = true, apps = {
-            { name = "Obsidian", cmd = "exec '/usr/bin/obsidian'", class = { "obsidian" } },
+            { name = "Obsidian", cmd = "exec '/usr/bin/obsidian'", class = { "obsidian", "md.obsidian.Obsidian" } },
         } },
         sysmon = { enabled = true, apps = {
             { name = "btop", cmd = "if command -v kitty >/dev/null 2>&1; then exec kitty --class 'lucid.btop' -e 'btop'; elif command -v foot >/dev/null 2>&1; then exec foot --app-id='lucid.btop' 'btop'; elif command -v alacritty >/dev/null 2>&1; then exec alacritty --class 'lucid.btop' -e 'btop'; elif command -v ghostty >/dev/null 2>&1; then exec ghostty --class='lucid.btop' -e 'btop'; fi", class = { "lucid.btop" } },

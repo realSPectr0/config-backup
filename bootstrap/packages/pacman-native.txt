@@ -29,6 +29,8 @@ docker
 docker-compose
 dolphin
 dunst
+dux-gop
+dux-shell
 efibootmgr
 espeak-ng
 eza
@@ -48,12 +50,12 @@ flatpak
 freerdp
 fzf
 gamescope
-gcc15
 gdb
 ghostty
 git
 github-cli
 gnome-sound-recorder
+go
 gobuster
 godot
 gparted
@@ -131,6 +133,7 @@ openssh
 openvpn
 otf-font-awesome
 otf-hermit-nerd
+pacman
 pacman-contrib
 pavucontrol
 perl-image-exiftool
@@ -151,6 +154,7 @@ qt5-quickcontrols2
 qt5-wayland
 qt6-wayland
 qt6ct
+quickshell
 ranger
 rlwrap
 rmpc

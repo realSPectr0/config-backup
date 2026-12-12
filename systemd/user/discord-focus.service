@@ -1,0 +1,10 @@
+[Unit]
+Description=Close Discord when it starts
+
+[Service]
+ExecStart=/bin/sh -c 'while :; do /usr/bin/pkill -TERM -u %U -x Discord; /usr/bin/sleep 1; done'
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

@@ -42,7 +42,7 @@ qt5-location
 sherlock
 smbmap
 spicetify-cli
-streamdeck-ui
+streamcontroller
 ttf-iosevka
 ttf-rubik-vf
 tty-clock

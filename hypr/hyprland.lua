@@ -172,6 +172,8 @@ hl.bind(mainMod .. " + A", run("~/.config/hypr/scripts/ask-screen-draw.py"))
 hl.bind(mainMod .. " + SHIFT + A", run("~/.config/hypr/scripts/ask-screen-draw.py --full"))
 hl.bind(mainMod .. " + ALT + A", run("~/.config/hypr/scripts/ask-screen.py"))
 hl.bind(mainMod .. " + ALT + SHIFT + A", run("~/.config/hypr/scripts/ask-screen.py --full"))
+-- Lucid Skydive: talk or type and Lucid drives the desktop (again to stop; double Esc also stops)
+hl.bind(mainMod .. " + ALT + S", run("~/.local/bin/lucid --skydive"))
 
 ---------------- WINDOW / LAYER RULES ----------------
 hl.window_rule({ name = "suppress-maximize-events", match = { class = ".*" }, suppress_event = "maximize" })

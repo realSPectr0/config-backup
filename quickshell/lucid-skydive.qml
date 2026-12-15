@@ -23,6 +23,7 @@ ShellRoot {
     property string confirmText: ""
     property int countdown: 0
     property string pillScreen: ""
+    property bool micOn: true
     readonly property string lucid: Quickshell.env("HOME") + "/.local/bin/lucid"
 
     function tell(args) {
@@ -40,8 +41,13 @@ ShellRoot {
             const f = Hyprland.focusedMonitor;
             root.pillScreen = screen !== "" ? screen : (f ? f.name : "");
             root.reply = "";
+            root.micOn = true;
             root.mode = "ready";
             root.shown = true;
+        }
+        // "on" | "off": Lucid is / isn't listening (the mic button's look).
+        function mic(state: string): void {
+            root.micOn = state !== "off";
         }
         function hide(): void {
             root.shown = false;
@@ -245,7 +251,7 @@ ShellRoot {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: input.text === ""
-                                text: root.label !== "" ? root.label + " — click here to type" : "Type a task, or just say it"
+                                text: !root.micOn ? "Mic is off. Click here and type a task" : root.label !== "" ? root.label + " — click here to type" : "Type a task, or just say it"
                                 color: "#8c8c8c"
                                 font.pixelSize: 14
                                 elide: Text.ElideRight
@@ -283,6 +289,54 @@ ShellRoot {
                                     countdownTimer.stop();
                                     root.mode = "paused";
                                     root.label = "Cancelled";
+                                }
+                            }
+                        }
+
+                        // Mute / unmute the mic (the agent keeps working; type instead).
+                        Rectangle {
+                            width: 36
+                            height: 36
+                            radius: 18
+                            color: !root.micOn ? (micArea.containsMouse ? "#ffffff" : "#e8e8e8") : (micArea.containsMouse ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.07))
+                            readonly property color ink: root.micOn ? "#ececec" : "#0b0b0c"
+                            Accessible.role: Accessible.Button
+                            Accessible.name: root.micOn ? "Mute microphone" : "Unmute microphone"
+
+                            Item {
+                                id: micGlyph
+                                anchors.centerIn: parent
+                                width: 14
+                                height: 18
+                                Rectangle { // capsule
+                                    x: 3.5; y: 0; width: 7; height: 11; radius: 3.5
+                                    color: parent.parent.ink
+                                }
+                                Rectangle { // cup
+                                    x: 0.5; y: 4; width: 13; height: 10; radius: 6.5
+                                    color: "transparent"; border.width: 1.6; border.color: parent.parent.ink
+                                    Rectangle { x: -1; y: -1; width: 15; height: 6; color: parent.parent.parent.color }
+                                }
+                                Rectangle { // stand
+                                    x: 6.2; y: 14; width: 1.6; height: 3.5
+                                    color: parent.parent.ink
+                                }
+                                Rectangle { // slash when muted
+                                    visible: !root.micOn
+                                    anchors.centerIn: parent
+                                    width: 2; height: 22; radius: 1
+                                    rotation: -40
+                                    color: parent.parent.ink
+                                    border.width: 0
+                                }
+                            }
+                            MouseArea {
+                                id: micArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onClicked: {
+                                    root.micOn = !root.micOn; // instant feedback; the app confirms
+                                    root.tell(["--skydive-mute"]);
                                 }
                             }
                         }

@@ -62,6 +62,10 @@ ShellRoot {
         }
         function say(text: string): void {
             root.reply = text;
+            replyCard.opacity = 1;
+            // Time to read it: 6 s plus ~60 ms a character, at most 25 s.
+            replyTimer.interval = Math.min(25000, 6000 + text.length * 60);
+            replyTimer.restart();
         }
         function confirm(text: string, secs: string): void {
             root.confirmText = text;
@@ -69,6 +73,20 @@ ShellRoot {
             root.mode = "confirm";
             countdownTimer.restart();
         }
+    }
+
+    // The reply card fades out on its own (held while the mouse is over it).
+    Timer {
+        id: replyTimer
+        onTriggered: replyFade.start()
+    }
+    NumberAnimation {
+        id: replyFade
+        target: replyCard
+        property: "opacity"
+        to: 0
+        duration: 600
+        onFinished: root.reply = ""
     }
 
     Timer {
@@ -160,6 +178,7 @@ ShellRoot {
 
             // The agent's latest reply.
             Rectangle {
+                id: replyCard
                 visible: root.reply !== ""
                 width: parent.width
                 height: replyText.implicitHeight + 24
@@ -180,7 +199,18 @@ ShellRoot {
                 }
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: root.reply = ""
+                    hoverEnabled: true
+                    onClicked: { replyTimer.stop(); replyFade.stop(); root.reply = ""; }
+                    onContainsMouseChanged: {
+                        if (containsMouse) {
+                            replyTimer.stop();
+                            replyFade.stop();
+                            replyCard.opacity = 1;
+                        } else if (root.reply !== "") {
+                            replyTimer.interval = 3000;
+                            replyTimer.restart();
+                        }
+                    }
                 }
             }
 

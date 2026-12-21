@@ -49,6 +49,7 @@ firefox
 flatpak
 freerdp
 fzf
+gamemode
 gamescope
 gdb
 ghostty
@@ -90,6 +91,7 @@ kdenlive
 kitty
 less
 lf
+lib32-gamemode
 libpulse
 libreoffice-fresh
 libresprite

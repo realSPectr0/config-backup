@@ -6,3 +6,4 @@ com.ml4w.settings
 com.ml4w.sidebar
 com.ml4w.welcome
 org.blender.Blender
+org.vinegarhq.Sober

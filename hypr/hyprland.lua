@@ -145,6 +145,7 @@ hl.bind(mainMod .. " + SHIFT + W", run("~/.config/waybar/Scripts/waybar-theme.sh
 hl.bind(mainMod .. " + W", run("~/.config/hypr/scripts/open-wallpaper-picker.sh"))
 hl.bind(mainMod .. " + CONTROL + W", run("~/.config/hypr/scripts/qs_manager.sh toggle wallpaper"))
 hl.bind(mainMod .. " + Escape", run("~/.local/bin/settings toggle"))
+hl.bind(mainMod .. " + F8", run("~/.local/bin/autoclick toggle"))
 
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
